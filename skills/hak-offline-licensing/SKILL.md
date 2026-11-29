@@ -5,6 +5,8 @@ description: Triển khai cấp phép offline cho repo khác. App HAK dùng HAK 
 
 # Cấp phép offline HAK v4 cho app HAK
 
+> Quy trình đầy đủ (kiểm tra → cài đặt → quản lý tài khoản → phục hồi mật khẩu, bảng lỗi, kiểm thử, bàn giao): `docs/QUY_TRINH_CAI_DAT_VA_PHUC_HOI_TAI_KHOAN.md` trong HAK_AI_AGENT_CONTROL_CENTER. Đọc tài liệu này trước khi triển khai.
+
 ## Điều kiện dùng
 - **Chỉ dùng khi người dùng xác nhận repo đích là ứng dụng của HAK.** Repo khác: không kiểm tra, không hỏi, không tạo.
 - **Không áp dụng cho HAK_AI_AGENT_CONTROL_CENTER và HAK_AI_SKILLS** (kể cả phần tài khoản người dùng); hai repo này chỉ chứa công cụ và hướng dẫn.
