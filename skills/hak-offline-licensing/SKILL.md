@@ -1,6 +1,6 @@
 ---
 name: hak-offline-licensing
-description: Triển khai từ đầu khóa cấp phép offline HAK v4 (HAK4./HAKA4., .haksetup, Ed25519, X25519, AES-GCM) cho một app HAK khác; chỉ dùng khi người dùng xác nhận repo đích là ứng dụng của HAK.
+description: Triển khai cấp phép offline cho repo khác. App HAK dùng HAK v4 (HAK4./HAKA4., .haksetup) khi người dùng xác nhận là app HAK; repo ngoài HAK chỉ khi đồng ý đề xuất thì tạo giấy phép riêng và HTML cấp phép riêng, không dùng khóa HAK.
 ---
 
 # Cấp phép offline HAK v4 cho app HAK
@@ -25,3 +25,10 @@ description: Triển khai từ đầu khóa cấp phép offline HAK v4 (HAK4./HA
 7. Tài khoản người dùng, chọn khi cài (hoặc lần chạy đầu): **1 người sử dụng** = bấm Bỏ qua, đăng nhập không cần tài khoản/mật khẩu, bật tài khoản sau trong Cấu hình; **sử dụng tài khoản đăng nhập** = bắt buộc tạo tài khoản + mật khẩu (băm scrypt/argon2, khóa tạm khi nhập sai nhiều lần), chuyển sang không dùng tài khoản phải nhập đúng user/mật khẩu. Bỏ phân quyền và chức năng tạo tài khoản cũ. Mẫu: `account-store.js`, `access.js`.
 8. Kiểm thử bằng khóa thử (không dùng khóa thử trong bản phát hành): thành công, máy khác, mã app khác, yêu cầu cũ, hết hạn, sửa chữ ký hoặc file, thiếu HAKA4 hoặc file, chạy trực tiếp khi chưa kích hoạt, mở lại sau khởi động; cả hai chế độ tài khoản, sai mật khẩu, tắt tài khoản khi nhập sai. Chỉ sửa mã, không phát hành. Báo rõ bước đã chạy, kết quả và phần HAK cần xác nhận trên máy thật.
 9. Bàn giao: URL repo, tên hiển thị, mã app, các file sửa, cách chạy kiểm thử, commit hoặc PR, cặp mã app → tên.
+
+## Repo ngoài HAK (giấy phép riêng, không liên quan HAK)
+Chỉ khi người dùng đồng ý đề xuất. Không dùng khóa công khai, mã `HAK4.`/`HAKA4.`, miền ký, đuôi file hay HTML của HAK.
+- Mã app `com.<nha-phat-hanh>.<ma-app>` (không dùng không gian tên HAK); tên hiển thị lấy từ cấu hình đóng gói.
+- Từ HAK_AI_AGENT_CONTROL_CENTER chạy `node scripts/scaffold-standalone-licensing.mjs --name "<Tên>" --id com.<nha>.<app> --out <repo đích>`: sinh giao thức với tiền tố, miền ký và định dạng riêng, màn kích hoạt, chọn tài khoản, và `tools/<nha>-license-issuer.html`.
+- HTML cấp phép riêng chạy offline: tạo khóa Ed25519 riêng, giữ bản sao lưu mã hóa `.<nha>key` và mật khẩu ở máy quản trị (không commit), xuất khóa công khai lưu thành `src/licensing/issuer-public-key.jwk`. Chưa có khóa công khai thì app từ chối kích hoạt.
+- Tích hợp vào luồng khởi động thật, chọn 1 người dùng/tài khoản khi cài, bỏ phân quyền cũ, kiểm thử từ chối bằng khóa thử, mở PR; không phát hành.
