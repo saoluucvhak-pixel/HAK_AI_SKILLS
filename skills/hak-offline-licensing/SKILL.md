@@ -1,0 +1,26 @@
+---
+name: hak-offline-licensing
+description: Triển khai từ đầu khóa cấp phép offline HAK v4 (HAK4./HAKA4., .haksetup, Ed25519, X25519, AES-GCM) cho một app HAK khác; chỉ dùng khi người dùng xác nhận repo đích là ứng dụng của HAK.
+---
+
+# Cấp phép offline HAK v4 cho app HAK
+
+## Điều kiện dùng
+- **Chỉ dùng khi người dùng xác nhận repo đích là ứng dụng của HAK.** Repo khác: không kiểm tra, không hỏi, không tạo.
+- **Không áp dụng cho HAK_AI_AGENT_CONTROL_CENTER và HAK_AI_SKILLS**; hai repo này chỉ chứa công cụ và hướng dẫn.
+- Control Center tự kiểm tra repo đích (`src/licensing-audit.js`); nếu thiếu, nó hỏi người dùng tên hiển thị và mã app trước khi tạo.
+
+## Nguồn chuẩn
+- Khóa công khai Ed25519: `config/licensing/HAK-PublicKey.jwk` trong HAK_AI_AGENT_CONTROL_CENTER. SHA-256 của 32 byte giải mã `x` phải là `d30874bfa60984599b21222284e9b1a14bcd41146f947771531b99b3cf07b34a`. Nhúng khóa vào Setup và app chính; dùng lại qua mọi phiên bản.
+- Mã giao thức tham chiếu: HAK_BAOCAONGAY tag `installer-v2.6.0-16.1`, `desktop-app/licensing/LicenseProtocol.cs`, `Program.cs`, `HAK-CapPhep.html`.
+- Mẫu Node chạy được: `templates/hak-licensing/node` trong HAK_AI_AGENT_CONTROL_CENTER, kèm `docs/HAK_LICENSING.md`.
+
+## Các bước
+1. Đọc repo: hệ điều hành, ngôn ngữ, màn hình khởi động, cách đóng bộ cài. Lấy tên hiển thị từ cấu hình đóng gói (ví dụ `build.productName`). Chốt mã app ổn định `com.hakgroup.<ma-app>` (`com.hakgroup.baocaongay` dành cho Báo cáo ngày). Gửi HAK đúng cặp mã app → tên để thêm vào `productNames` của HTML quản trị. Không tự sửa HTML dùng chung; ghi rõ mọi thay đổi cần HAK cập nhật.
+2. Mỗi phiên yêu cầu mới: nonce 16 byte từ bộ sinh số ngẫu nhiên mật mã, cặp X25519 mới. Mã máy = Base64URL 16 byte đầu của SHA-256(`"hak-device-v1\n" + mã định danh hệ điều hành + "\n" + số seri phần cứng`); Windows: MachineGuid + BaseBoard/UUID/ổ đĩa 0, nền tảng khác dùng định danh ổn định tương đương. Hiện tên app và nút sao chép mã. Giữ mã yêu cầu và khóa riêng X25519 trên máy.
+3. Mã yêu cầu: `HAK4.` + Base64URL không đệm của JSON UTF-8 `{product,machine,nonce,key}` (machine, nonce 16 byte; key 32 byte). Dùng nguyên chuỗi đầy đủ làm đầu vào ký, salt và AAD.
+4. Yêu cầu **cả** mã `HAKA4.` và file `.haksetup` (`haksetup-ed25519-v4`). Xác minh: chữ ký mã phản hồi trên UTF-8 `"hak-unlock-v4\n" + HAK4…`; chữ ký file trên UTF-8 `"hak-setup-v4\n" + body` gốc. Đối chiếu chính xác yêu cầu còn chờ, mã app, mã máy, hạn dùng (`issuedAt <= now < expiresAt`). Giải mã X25519 → HKDF-SHA256 (salt = HAK4 đầy đủ, info `hak-company-v4`) → AES-256-GCM (AAD = HAK4 đầy đủ). Chỉ dùng thư viện mật mã chuẩn. Base64URL phải chặt (không đệm, tái mã hóa phải khớp).
+5. App chỉ cần kích hoạt chấp nhận cấu hình `{}`. Trường riêng của app phải báo HAK để bổ sung vào HTML dùng chung.
+6. Lưu bằng vùng bảo vệ của hệ điều hành (Windows DPAPI CurrentUser, macOS Keychain hoặc tệp mã hóa theo thiết bị, Linux tệp 0600 mã hóa theo thiết bị). Kiểm tra lại chữ ký, mã app, mã máy và hạn dùng trước mỗi lần chạy; mọi lối mở trực tiếp phải qua kiểm tra. Cài lại cần yêu cầu mới. Giữ nguyên chức năng hiện có. Giữ `.hakkey` và mật khẩu ở máy quản trị HAK.
+7. Kiểm thử bằng khóa thử (không dùng khóa thử trong bản phát hành): thành công, máy khác, mã app khác, yêu cầu cũ, hết hạn, sửa chữ ký hoặc file, thiếu HAKA4 hoặc file, chạy trực tiếp khi chưa kích hoạt, mở lại sau khởi động. Báo rõ bước đã chạy, kết quả và phần HAK cần xác nhận trên máy thật.
+8. Bàn giao: URL repo, tên hiển thị, mã app, các file sửa, cách chạy kiểm thử, commit hoặc PR, cặp mã app → tên.

@@ -25,3 +25,5 @@ Dùng một file `HAK-CapPhep.html` đã triển khai Ed25519 trên máy quản 
 - Chọn mã sản phẩm ổn định dạng `com.hakgroup.ten-app`. Đóng gói khóa công khai HAK và cố định mã sản phẩm trong trình xác minh của app. Khi mở, phải kiểm tra mã này và định danh thiết bị thực tế.
 - Theo cấu trúc yêu cầu, phản hồi và file được triển khai ở [LicenseProtocol.cs](https://github.com/saoluucvhak-pixel/HAK_BAOCAONGAY/blob/main/desktop-app/licensing/LicenseProtocol.cs). Yêu cầu mang mã sản phẩm, định danh máy, nonce và khóa X25519 của phiên. Hai chữ ký Ed25519 dùng miền `hak-unlock-v4` và `hak-setup-v4`.
 - Kiểm thử chữ ký sai, file sửa nội dung, mã sản phẩm sai, thiết bị khác, lần cài khác và khôi phục quản trị trên máy mới. Hồ sơ Báo cáo ngày mã hóa AES-256-GCM cho máy đích. Ứng dụng HAK khác có thể dùng file cấp phép không kèm hồ sơ công ty.
+
+Triển khai cấp phép từ đầu cho app HAK khác: xem skill `hak-offline-licensing` (chỉ dùng khi người dùng xác nhận là app HAK).
