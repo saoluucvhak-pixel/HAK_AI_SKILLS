@@ -49,5 +49,13 @@ Dùng khi app đã có cấp phép v4 và chế độ tài khoản mà chưa có
 ### Mẫu bàn giao cho HAK
 "Mã app → tên cần thêm vào `productNames`"; "không cần đổi tải trọng `{}`"; "cần xác minh người xin phục hồi qua kênh khác trước khi cấp" (yêu cầu giống yêu cầu kích hoạt thông thường trong HTML quản trị).
 
-## Ba chức năng của quy trình kiểm tra cài đặt và phục hồi
-Khi Control Center kiểm tra một repo, kết quả báo riêng: **cài đặt cấp phép** (`licenseInstall`), **1 hoặc nhiều tài khoản** (`accountChoice`, `multiAccount`) và **phục hồi mật khẩu** (`passwordRecovery`). Thiếu chức năng nào thì hỏi và nâng cấp đúng phần đó, chỉ khi người dùng đồng ý.
+## Thông tin công ty từ giấy phép và đối chiếu mã số thuế
+- **Nguồn duy nhất là giấy phép (capphep).** Thông tin công ty là đối tượng phẳng `{TenCty, MST, DiaChi, SDT, ...}` trong phần cấu hình mã hóa của file cấp phép (đúng dạng Báo cáo ngày). App chỉ đọc, không có chỗ sửa. Mỗi lần đổi thông tin phải cấp lại mã yêu cầu, mã phản hồi và file. Mã số thuế (MST: 10 số, hoặc 10 số-3 số) là khóa nhận diện công ty; bỏ khoảng trắng và dấu chấm khi so sánh.
+- **Cài đặt có hai kiểu bắt buộc chọn:** *Cài mới* (thông tin công ty trong app đúng như giấy phép; từ chối nếu máy đang có dữ liệu của công ty khác, nêu rõ hai MST) và *Cập nhật thay đổi* (đối chiếu MST với dữ liệu gắn trên máy và dữ liệu app; khớp thì thay thông tin theo giấy phép và giữ dữ liệu, không khớp thì từ chối).
+- **Đối chiếu MST ở ba chỗ:** khi cài/cập nhật; khi phục hồi mật khẩu quản trị (MST của file cấp phép phải khớp dữ liệu trên máy và dữ liệu app, nếu không thì không đổi mật khẩu); và **mỗi lần mở app**, so MST giấy phép với công ty gắn trên máy lúc cài và công ty trong dữ liệu của chính app. Không khớp thì khóa app, hiện màn kích hoạt kèm **lý do rõ ràng** và đề nghị cấp phép lại.
+- Mẫu: `company.js`, `gate.js` (`complete({mode})`, `dataCompany`, `requireCompany`), `recovery.js`, `web/activate.*` trong `templates/hak-licensing/node` của HAK_AI_AGENT_CONTROL_CENTER. App chỉ cần kích hoạt: `requireCompany:false` và cấu hình `{}`.
+- Kiểm thử bắt buộc: cài mới lấy đúng thông tin giấy phép; cài mới đè công ty khác bị từ chối; cập nhật cùng MST đổi thông tin, khác MST bị từ chối; phục hồi mật khẩu với MST khác bị từ chối; mỗi lần mở app đối chiếu với dữ liệu gắn trên máy và dữ liệu app; giấy phép không có công ty bị từ chối khi `requireCompany`. Mỗi từ chối đúng mã lý do (`company-mismatch`, `company-conflict`, `company-unbound`, `company-missing`, `install-mode`).
+- Bàn giao cho HAK: tải trọng công ty là đối tượng phẳng; app mới cần công ty thì HTML quản trị dùng chung phải cho nhập và cấp ít nhất `TenCty` và `MST`. Đây là thay đổi (nếu có) trên HTML dùng chung, HAK cập nhật.
+
+## Các chức năng của quy trình kiểm tra cài đặt và phục hồi
+Khi Control Center kiểm tra một repo, kết quả báo riêng: **cài đặt cấp phép** (`licenseInstall`), **1 hoặc nhiều tài khoản** (`accountChoice`, `multiAccount`), **phục hồi mật khẩu** (`passwordRecovery`) và **gắn thông tin công ty, đối chiếu mã số thuế** (`companyBinding`). Thiếu chức năng nào thì hỏi và nâng cấp đúng phần đó, chỉ khi người dùng đồng ý.
