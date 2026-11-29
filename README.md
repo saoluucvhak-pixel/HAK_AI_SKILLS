@@ -12,11 +12,13 @@ Chi tiết hướng dẫn tích hợp và phân loại cụ thể xem tại [**s
 
 ### 1. Kỹ năng Nghiệp vụ & Hệ thống HAK
 - [`hak-cap-lai-bao-cao-ngay`](skills/hak-cap-lai-bao-cao-ngay/SKILL.md) hướng dẫn cấp lại giấy phép theo máy và khôi phục cấu hình công ty sau khi cài Windows.
+- [`hak-business-regression`](skills/hak-business-regression/SKILL.md): hồi quy nghiệp vụ (lương, phiếu cân, thanh toán, kế toán, tồn kho dăm gỗ) trước khi phát hành.
+- [`hak-task-observer`](skills/hak-task-observer/SKILL.md): phát hiện quy trình lặp lại đáng đóng gói thành skill.
 - [`hak-offline-licensing`](skills/hak-offline-licensing/SKILL.md): triển khai khóa cấp phép offline HAK v4 cho app HAK khác, chỉ khi người dùng xác nhận là ứng dụng HAK.
 - [`hak-accounting-report`](skills/hak-accounting-report/SKILL.md): Chuẩn định dạng báo cáo kế toán, số tiền, khối lượng, độ ẩm/khô và quy tắc đơn vị tính động.
 - [`hak-code-auditor`](skills/hak-code-auditor/SKILL.md): Kiểm toán mã nguồn bảo mật (P0–P3), zero runtime dependencies, phân tích tĩnh.
 - [`hak-data-integrity`](skills/hak-data-integrity/SKILL.md): Toàn vẹn dữ liệu, kiểm toán giao dịch, sao lưu phụ kho và phục hồi nguyên tử.
-- [`hak-electron-security`](skills/hak-electron-security/SKILL.md): An toàn cho Electron runtime (contextIsolation, sandbox, CSP).
+- [`hak-electron-security`](skills/hak-electron-security/SKILL.md): An toàn cho Electron runtime (contextIsolation, sandbox, CSP), kèm mẫu `ipc-guard.js`, `backup-crypt.js` trong `references/`.
 - [`hak-migration-manager`](skills/hak-migration-manager/SKILL.md): Quản lý di chuyển schema và dữ liệu SQLite an toàn.
 - [`hak-parent-child-data-model`](skills/hak-parent-child-data-model/SKILL.md): Thiết kế mô hình dữ liệu quan hệ cha-con.
 - [`hak-payroll-validator`](skills/hak-payroll-validator/SKILL.md): Xác minh tính toán bảng lương và công thợ.
