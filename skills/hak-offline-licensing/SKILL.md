@@ -7,7 +7,7 @@ description: Triển khai từ đầu khóa cấp phép offline HAK v4 (HAK4./HA
 
 ## Điều kiện dùng
 - **Chỉ dùng khi người dùng xác nhận repo đích là ứng dụng của HAK.** Repo khác: không kiểm tra, không hỏi, không tạo.
-- **Không áp dụng cho HAK_AI_AGENT_CONTROL_CENTER và HAK_AI_SKILLS**; hai repo này chỉ chứa công cụ và hướng dẫn.
+- **Không áp dụng cho HAK_AI_AGENT_CONTROL_CENTER và HAK_AI_SKILLS** (kể cả phần tài khoản người dùng); hai repo này chỉ chứa công cụ và hướng dẫn.
 - Control Center tự kiểm tra repo đích (`src/licensing-audit.js`); nếu thiếu, nó hỏi người dùng tên hiển thị và mã app trước khi tạo.
 
 ## Nguồn chuẩn
@@ -22,5 +22,6 @@ description: Triển khai từ đầu khóa cấp phép offline HAK v4 (HAK4./HA
 4. Yêu cầu **cả** mã `HAKA4.` và file `.haksetup` (`haksetup-ed25519-v4`). Xác minh: chữ ký mã phản hồi trên UTF-8 `"hak-unlock-v4\n" + HAK4…`; chữ ký file trên UTF-8 `"hak-setup-v4\n" + body` gốc. Đối chiếu chính xác yêu cầu còn chờ, mã app, mã máy, hạn dùng (`issuedAt <= now < expiresAt`). Giải mã X25519 → HKDF-SHA256 (salt = HAK4 đầy đủ, info `hak-company-v4`) → AES-256-GCM (AAD = HAK4 đầy đủ). Chỉ dùng thư viện mật mã chuẩn. Base64URL phải chặt (không đệm, tái mã hóa phải khớp).
 5. App chỉ cần kích hoạt chấp nhận cấu hình `{}`. Trường riêng của app phải báo HAK để bổ sung vào HTML dùng chung.
 6. Lưu bằng vùng bảo vệ của hệ điều hành (Windows DPAPI CurrentUser, macOS Keychain hoặc tệp mã hóa theo thiết bị, Linux tệp 0600 mã hóa theo thiết bị). Kiểm tra lại chữ ký, mã app, mã máy và hạn dùng trước mỗi lần chạy; mọi lối mở trực tiếp phải qua kiểm tra. Cài lại cần yêu cầu mới. Giữ nguyên chức năng hiện có. Giữ `.hakkey` và mật khẩu ở máy quản trị HAK.
-7. Kiểm thử bằng khóa thử (không dùng khóa thử trong bản phát hành): thành công, máy khác, mã app khác, yêu cầu cũ, hết hạn, sửa chữ ký hoặc file, thiếu HAKA4 hoặc file, chạy trực tiếp khi chưa kích hoạt, mở lại sau khởi động. Báo rõ bước đã chạy, kết quả và phần HAK cần xác nhận trên máy thật.
-8. Bàn giao: URL repo, tên hiển thị, mã app, các file sửa, cách chạy kiểm thử, commit hoặc PR, cặp mã app → tên.
+7. Tài khoản người dùng, chọn khi cài (hoặc lần chạy đầu): **1 người sử dụng** = bấm Bỏ qua, đăng nhập không cần tài khoản/mật khẩu, bật tài khoản sau trong Cấu hình; **sử dụng tài khoản đăng nhập** = bắt buộc tạo tài khoản + mật khẩu (băm scrypt/argon2, khóa tạm khi nhập sai nhiều lần), chuyển sang không dùng tài khoản phải nhập đúng user/mật khẩu. Bỏ phân quyền và chức năng tạo tài khoản cũ. Mẫu: `account-store.js`, `access.js`.
+8. Kiểm thử bằng khóa thử (không dùng khóa thử trong bản phát hành): thành công, máy khác, mã app khác, yêu cầu cũ, hết hạn, sửa chữ ký hoặc file, thiếu HAKA4 hoặc file, chạy trực tiếp khi chưa kích hoạt, mở lại sau khởi động; cả hai chế độ tài khoản, sai mật khẩu, tắt tài khoản khi nhập sai. Chỉ sửa mã, không phát hành. Báo rõ bước đã chạy, kết quả và phần HAK cần xác nhận trên máy thật.
+9. Bàn giao: URL repo, tên hiển thị, mã app, các file sửa, cách chạy kiểm thử, commit hoặc PR, cặp mã app → tên.
