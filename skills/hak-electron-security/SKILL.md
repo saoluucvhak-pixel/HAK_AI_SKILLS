@@ -15,5 +15,13 @@ Rà soát bảo mật ứng dụng Electron offline.
 4. Kiểm tra nội dung HTML động, CSP và phụ thuộc.
 5. Đưa ra test khai thác an toàn và bản vá tối thiểu.
 
+## Mẫu chuẩn
+Đọc `references/PATTERNS.md` trước khi sửa. Hai module tham chiếu chép nguyên văn từ một app HAK Electron đang dùng:
+- `references/ipc-guard.js` — IPC chỉ nhận từ đúng trang app, main tự đăng nhập, phiên hết hạn, khóa khi sai mật khẩu nhiều lần.
+- `references/backup-crypt.js` — sao lưu mã hóa AES-256-GCM + scrypt, phát hiện sửa/đảo/cắt cụt.
+Khi app đích chưa có, đề xuất port các mẫu này (kèm test) thay vì viết mới từ đầu.
+
+Lưu ý: `ipc-guard.js` có phần cấp quyền theo vai trò của phiên bản cũ. Quy ước tài khoản hiện nay (skill `hak-offline-licensing`) chỉ có cờ quản trị, không có vai trò hay phân quyền chi tiết; khi port, giữ phần kiểm tra nguồn IPC, phiên và khóa sai mật khẩu, đổi phần quyền theo cờ quản trị.
+
 ## Ràng buộc
 Không ghi log bí mật; không công bố dữ liệu nhân sự.
