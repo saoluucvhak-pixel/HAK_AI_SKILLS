@@ -32,3 +32,17 @@ Chỉ khi người dùng đồng ý đề xuất. Không dùng khóa công khai,
 - Từ HAK_AI_AGENT_CONTROL_CENTER chạy `node scripts/scaffold-standalone-licensing.mjs --name "<Tên>" --id com.<nha>.<app> --out <repo đích>`: sinh giao thức với tiền tố, miền ký và định dạng riêng, màn kích hoạt, chọn tài khoản, và `tools/<nha>-license-issuer.html`.
 - HTML cấp phép riêng chạy offline: tạo khóa Ed25519 riêng, giữ bản sao lưu mã hóa `.<nha>key` và mật khẩu ở máy quản trị (không commit), xuất khóa công khai lưu thành `src/licensing/issuer-public-key.jwk`. Chưa có khóa công khai thì app từ chối kích hoạt.
 - Tích hợp vào luồng khởi động thật, chọn 1 người dùng/tài khoản khi cài, bỏ phân quyền cũ, kiểm thử từ chối bằng khóa thử, mở PR; không phát hành.
+
+## Phục hồi mật khẩu quản trị bằng giấy phép
+Dùng khi app đã có cấp phép v4 và chế độ tài khoản mà chưa có đường phục hồi. Control Center hỏi khi kiểm tra repo; chỉ làm khi người dùng đồng ý. Prompt đầy đủ: [references/PROMPT_PHUC_HOI_BANG_GIAY_PHEP.md](references/PROMPT_PHUC_HOI_BANG_GIAY_PHEP.md) (điền `<owner>/<repo>`, tên hiển thị, mã app).
+- Dùng lại luồng yêu cầu → phản hồi → file của giao thức; không viết lại mật mã. Yêu cầu mới mỗi lần (nonce + X25519 mới + mã máy tính lại); chấp nhận khi cả `HAKA4.` và file đạt, đúng yêu cầu đang chờ, mã app, mã máy, hạn dùng.
+- Mã phục hồi 32 byte, chỉ trong bộ nhớ tiến trình chính, hết hạn 10 phút, dùng một lần, mất hiệu lực khi bắt đầu phiên mới. Kênh `recover.*` nằm ở tầng cổng cấp phép, tách khỏi kênh API nghiệp vụ.
+- Chỉ khi tài khoản đăng nhập đang bật; đặt lại mật khẩu đúng một tài khoản quản trị, mở khóa, hủy phiên, mật khẩu ≥ 8 ký tự nhập hai lần; giấy phép mới chỉ thay cũ sau khi thành công; nhật ký `AUTH_RESET_BY_LICENSE` không chứa bí mật; giữ biến môi trường dự phòng nếu đã có.
+- Kiểm thử bắt buộc: đúng; từ chối đúng lý do (`signature`/`request`/`device`/`expired`/`invalid`/`decrypt`) cho khóa khác, phản hồi của yêu cầu khác, file yêu cầu cũ, máy khác, mã app khác, hết hạn, sửa file/mã, file > 32 KB, tải trọng không phải đối tượng, Base64URL không chuẩn; mã dùng một lần/hết hạn/mất hiệu lực; giấy phép đang dùng không mất khi thất bại. Đối chiếu giao thức bằng chính hàm `createSetup` của HTML quản trị.
+- Bài học: Windows lưu bằng DPAPI CurrentUser trực tiếp (không `safeStorage`); mã máy có timeout đủ dài và thử lại một lần; smoke dùng thư mục dữ liệu riêng; script nghiệm thu in chẩn đoán; không biến môi trường hay cờ nào đổi khóa công khai ở bản phát hành.
+
+### Checklist rà soát repo khác
+(a) có chế độ tài khoản mà không có đường phục hồi → cảnh báo; (b) lưu giấy phép bằng `safeStorage` trên Windows → cảnh báo; (c) bản phát hành chứa `policy.qa.json` hoặc lệnh `--qa-*` → chặn; (d) smoke dùng lại thư mục dữ liệu → cảnh báo; (e) script nghiệm thu không in chẩn đoán → cảnh báo.
+
+### Mẫu bàn giao cho HAK
+"Mã app → tên cần thêm vào `productNames`"; "không cần đổi tải trọng `{}`"; "cần xác minh người xin phục hồi qua kênh khác trước khi cấp" (yêu cầu giống yêu cầu kích hoạt thông thường trong HTML quản trị).
