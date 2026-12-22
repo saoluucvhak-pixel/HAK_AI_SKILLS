@@ -12,7 +12,7 @@ Kiểm thử và phát hành ứng dụng HAK có thể truy vết.
 1. Kiểm tra nhánh, version và lockfile.
 2. Chạy lint, test và build trên CI.
 3. Xác minh artifact Windows, checksum và tên file.
-4. Thử cài mới, nâng cấp và rollback trên máy kiểm thử.
+4. Áp dụng [HAK Windows Acceptance](../hak-windows-acceptance/SKILL.md) để chạy ca nâng cấp Windows bằng khóa thử và kiểm riêng đúng EXE sẽ phát hành.
 5. Ghi changelog, kết quả test và vấn đề tồn tại.
 
 ## Ràng buộc

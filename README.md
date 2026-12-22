@@ -23,6 +23,7 @@ Chi tiết hướng dẫn tích hợp và phân loại cụ thể xem tại [**s
 - [`hak-parent-child-data-model`](skills/hak-parent-child-data-model/SKILL.md): Thiết kế mô hình dữ liệu quan hệ cha-con.
 - [`hak-payroll-validator`](skills/hak-payroll-validator/SKILL.md): Xác minh tính toán bảng lương và công thợ.
 - [`hak-release-builder`](skills/hak-release-builder/SKILL.md): Quy trình đóng gói và phát hành ứng dụng Windows/Electron.
+- [`hak-windows-acceptance`](skills/hak-windows-acceptance/SKILL.md) hướng dẫn tự động nghiệm thu nâng cấp Windows bằng khóa thử và kiểm riêng EXE production.
 - [`hak-smart-filter`](skills/hak-smart-filter/SKILL.md): Bộ lọc thông minh đa điều kiện, tìm kiếm không dấu, preset và adapter.
 
 ### 2. Thiết kế Giao diện & Đa Agent

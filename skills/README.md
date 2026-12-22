@@ -3,6 +3,7 @@
 - [HAK Cấp lại Báo cáo ngày](hak-cap-lai-bao-cao-ngay/SKILL.md) hướng dẫn cấp phép offline theo máy và dùng lại cấu hình công ty sau khi cài Windows.
 
 - [HAK Business Regression](hak-business-regression/SKILL.md): hồi quy nghiệp vụ lương, phiếu cân, thanh toán, kế toán, tồn kho.
+- [HAK Windows Acceptance](hak-windows-acceptance/SKILL.md) chạy nghiệm thu Windows tự động và giữ bằng chứng theo SHA nguồn và EXE.
 - [HAK Task Observer](hak-task-observer/SKILL.md): phát hiện việc lặp lại đáng thành skill.
 - [HAK Offline Licensing](hak-offline-licensing/SKILL.md): triển khai cấp phép offline HAK v4 cho app HAK khác; chỉ dùng khi người dùng xác nhận là app HAK.
 - [HAK Smart Filter](hak-smart-filter/SKILL.md): lọc nhiều điều kiện, tìm không dấu, khoảng ngày, preset, adapter và kiểm thử.
